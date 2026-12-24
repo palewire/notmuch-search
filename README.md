@@ -75,6 +75,8 @@ npm run check
 
 Tests use fake `notmuch` and `ssh` output only. They never touch a real archive. See [AGENTS.md](AGENTS.md) and [RELEASING.md](RELEASING.md).
 
+Unofficial: this project is not affiliated with notmuch. The listing icon is notmuch's own logo from notmuchmail.org, padded to a square and otherwise unchanged. It belongs to its owners.
+
 Built from [palewire/openclaw-plugin-template](https://github.com/palewire/openclaw-plugin-template).
 
 ## License
