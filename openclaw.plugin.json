@@ -1,0 +1,118 @@
+{
+  "id": "notmuch-search",
+  "name": "Notmuch Search",
+  "description": "Search a notmuch email archive, on this machine or over SSH. Read-only: it never sends, tags, moves or deletes mail.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "sshHost": {
+        "type": "string",
+        "description": "SSH alias or host name of the machine that runs notmuch. Leave out to use notmuch on this machine."
+      },
+      "notmuchConfig": {
+        "type": "string",
+        "description": "Path of the notmuch config file, on the machine that runs notmuch."
+      },
+      "notmuchBinary": {
+        "type": "string",
+        "description": "The notmuch program. Default: notmuch."
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 900,
+        "description": "Seconds to wait for one command. Default 120."
+      },
+      "excludeTags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Messages with these tags are left out of every result, such as spam."
+      },
+      "scopes": {
+        "type": "object",
+        "patternProperties": {
+          "^.*$": {
+            "type": "object",
+            "required": [
+              "query"
+            ],
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "A notmuch query that is combined with every search in this scope."
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "description": "Named base queries. A scope narrows a search for convenience. It is not a security boundary."
+      },
+      "defaultScope": {
+        "type": "string",
+        "description": "The scope used when a call names none."
+      },
+      "extraPrefixes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Extra search prefixes your archive defines, such as List for index.header.List."
+      }
+    },
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": false
+  },
+  "skills": [
+    "./skills"
+  ],
+  "categories": [
+    "research"
+  ],
+  "recommendedPrompts": [
+    "Find the last email from example.org in my mail archive and summarize what it said.",
+    "How many messages did I get in 2023? Count messages, not threads.",
+    "Who emails me most this year? List the top ten senders."
+  ],
+  "contracts": {
+    "tools": [
+      "mail_search",
+      "mail_count",
+      "mail_show",
+      "mail_overview",
+      "mail_addresses",
+      "mail_tags",
+      "mail_attachments"
+    ]
+  },
+  "toolMetadata": {
+    "mail_search": {
+      "replaySafe": true
+    },
+    "mail_count": {
+      "replaySafe": true
+    },
+    "mail_show": {
+      "replaySafe": true
+    },
+    "mail_overview": {
+      "replaySafe": true
+    },
+    "mail_addresses": {
+      "replaySafe": true
+    },
+    "mail_tags": {
+      "replaySafe": true
+    },
+    "mail_attachments": {
+      "replaySafe": true
+    }
+  }
+}
